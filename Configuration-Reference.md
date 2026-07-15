@@ -69,7 +69,6 @@ build_flags = ${env:esp32dev.build_flags}
   -D AW9523_ADDRESS=0x58
   -D POWERMANAGER_MAX_RELAYS=8
   -D POWERMANAGER_PINS=100,101,102,103,104,105,106,107  ;; P0_0..P0_7
-  -D POWERMANAGER_EXTERNALS=true,true,true,true,true,true,true,true
 ```
 
 ## Configuration
