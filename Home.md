@@ -12,5 +12,6 @@ for what it is and how to install it, including the optional segment-card web UI
   per-preset links
 - [[Configuration Reference]] - every settings-page option, relay names, all compile-time
   defines, and an example build environment
+- [[I2C Port Expander Support]] - PCF8574 and AW9523(B) expanders, virtual pins, AW9523 notes
 - [[API Reference]] - HTTP, JSON and MQTT APIs, Home Assistant discovery
 - [[Change Log]] - the full history, from the multi_relay origins (2021) to today

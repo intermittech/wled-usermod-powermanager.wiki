@@ -4,11 +4,35 @@ Each relay can be given a name (up to 32 characters, e.g. the physical output po
 
 ## Usermod installation
 
-Add `PowerManager` to the `custom_usermods` of your platformio.ini environment.
+Add the repository URL (or `PowerManager` for a local copy in `usermods/`) to the `custom_usermods` of your `platformio_override.ini` environment.
 
-You can override the default maximum number of relays (which is 4) by defining POWERMANAGER_MAX_RELAYS (up to 16).
+All defaults can be pre-set at compile time. The usual way is `-D` defines in the `build_flags` of your `platformio_override.ini` environment - this allows fully pre-configured firmware images. A complete example for a board with 7 relays on an AW9523 expander and relay 0 acting as the Master AC relay:
 
-Some settings can be defined (defaults) at compile time by setting the following defines:
+```ini
+[env:my_powermanager_build]
+extends = env:esp32dev
+custom_usermods = https://github.com/intermittech/wled-usermod-powermanager.git
+build_flags = ${env:esp32dev.build_flags}
+  -D USERMOD_USE_AW9523                    ;; onboard AW9523(B) expander (or USERMOD_USE_PCF8574)
+  -D AW9523_ADDRESS=0x58                   ;; AD0=AD1=GND (0x58-0x5B)
+  -D POWERMANAGER_MAX_RELAYS=7             ;; up to 16 (default 4)
+  -D POWERMANAGER_PINS=106,100,101,102,103,104,105   ;; GPIOs or expander virtual pins (100+)
+  -D POWERMANAGER_NAMES='"AC Relay","5A_1","10A_1","5A_2","5A_3","10A_2","5A_4"'  ;; note the escaped quotes
+  -D POWERMANAGER_MASTER=true              ;; relay 0 = dedicated Master AC relay (PSU trigger)
+  -D POWERMANAGER_MASTER_MAIN_SYNC=true    ;; main power mirrors the Master AC relay
+  -D POWERMANAGER_STABILIZE=2              ;; PSU stabilization seconds after the master closes
+  -D POWERMANAGER_SEGMENTS=-1,0,1,2,3,-1,-1  ;; pre-link relays to segments (-1 = not linked)
+  -D POWERMANAGER_DELAYS=0,0,0,0,0,0,0     ;; seeds both delay-on-s and delay-off-s per relay
+  -D POWERMANAGER_TAKEOVER=true            ;; unconfigured relays stay off instead of following main power
+  -D POWERMANAGER_BLACK_PRE_MS=200         ;; anti-flash black frames before power-on (ms)
+  -D POWERMANAGER_BLACK_POST_MS=200        ;; ... and kept up after power-on (ms)
+  -D POWERMANAGER_MIN_OFF_MS=2000          ;; minimum port off-time (LED capacitor discharge)
+  -D WLED_AUTOSEGMENTS                     ;; one segment per LED output (recommended pairing)
+```
+
+List defines (`PINS`, `NAMES`, `SEGMENTS`, `DELAYS`, `EXTERNALS`, `INVERTS`) take one value per relay, in order (up to `POWERMANAGER_MAX_RELAYS` entries). Expander ports use virtual pin numbers 100+ (see *I2C port expander support*).
+
+Alternatively, the same settings can be set as `#define`s in a `my_config.h` file (remember to set `WLED_USE_MY_CONFIG` in your `platformio_override.ini`):
 
 ```cpp
 // enable or disable HA discovery for externally controlled relays
@@ -34,41 +58,17 @@ Some settings can be defined (defaults) at compile time by setting the following
 
 // minimum port off-time in ms before re-energising (LED capacitor discharge)
 #define POWERMANAGER_MIN_OFF_MS 2000
-```
 
-The following definitions should be a list of values (maximum number of entries is POWERMANAGER_MAX_RELAYS) that will be applied to the relays in order:
-(e.g. assuming POWERMANAGER_MAX_RELAYS=2)
-
-```cpp
+// per-relay lists (one entry per relay, up to POWERMANAGER_MAX_RELAYS)
 #define POWERMANAGER_PINS 12,18
-#define POWERMANAGER_DELAYS 0,0      // seeds both delay-on-s and delay-off-s
+#define POWERMANAGER_DELAYS 0,0             // seeds both delay-on-s and delay-off-s
 #define POWERMANAGER_EXTERNALS false,true
 #define POWERMANAGER_INVERTS false,false
-#define POWERMANAGER_SEGMENTS 0,-1   // couple relay 0 to segment 0 (-1 = not coupled)
-#define POWERMANAGER_MASTER true     // relay 0 = dedicated Master AC relay (PSU trigger)
+#define POWERMANAGER_SEGMENTS 0,-1          // couple relay 0 to segment 0 (-1 = not coupled)
+#define POWERMANAGER_MASTER true            // relay 0 = dedicated Master AC relay (PSU trigger)
 #define POWERMANAGER_MASTER_MAIN_SYNC true  // main power mirrors the Master AC relay
-#define POWERMANAGER_TAKEOVER true   // unconfigured relays stay off instead of following main power
-#define POWERMANAGER_NAMES "Port 1","Port 2"   // relay names (quoted strings)
-```
-
-In `platformio_override.ini` the name strings need escaped quotes:
-
-```ini
-  -D POWERMANAGER_NAMES='"Port 1","Port 2"'
-```
-These can be set via your `platformio_override.ini` file or as `#define` in your `my_config.h` (remember to set `WLED_USE_MY_CONFIG` in your `platformio_override.ini`)
-
-Expander virtual pins (100+) can be used in `POWERMANAGER_PINS`, allowing fully pre-configured firmware images. Example `platformio_override.ini` environment for a board with 8 relays on an AW9523:
-
-```ini
-[env:esp32dev_powermanager_aw9523]
-extends = env:esp32dev
-custom_usermods = PowerManager
-build_flags = ${env:esp32dev.build_flags}
-  -D USERMOD_USE_AW9523
-  -D AW9523_ADDRESS=0x58
-  -D POWERMANAGER_MAX_RELAYS=8
-  -D POWERMANAGER_PINS=100,101,102,103,104,105,106,107  ;; P0_0..P0_7
+#define POWERMANAGER_TAKEOVER true          // unconfigured relays stay off instead of following main power
+#define POWERMANAGER_NAMES "Port 1","Port 2"
 ```
 
 ## Configuration
@@ -95,7 +95,7 @@ Usermod can be configured via the Usermods settings page.
 * `main-sync` - relay 0 only: main power mirrors the Master AC relay (off when it cuts, back on with a segment); see *Segment coupling*
 * `name` - user-friendly relay name (max 32 chars), shown in the segment "Power relays" menu, Info page and Home Assistant; see *Relay names*
 
-If there is no PowerManager section, just save current configuration and re-open Usermods settings page.
+If you do not see the PowerManager section on the Usermods settings page, make sure the usermod is compiled into the firmware you are currently running.
 
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._
