@@ -25,5 +25,10 @@
 * Presets can carry relay links (`PowerManager` block with optional `"save":false` for RAM-only application)
 * Renamed from Multi Relay to **Power Manager** and split off as a standalone external usermod; configuration from a previous multi_relay installation migrates automatically (original multi_relay by @blazoncek remains part of WLED)
 
+2026-07 - v1.1.0
+* The segment-card "Power relays" menu now ships inside the usermod: it is served by the device at `/um.js` and injected into the main web UI at runtime (`addUIInjectCode()`, UI-injection mechanism designed by @blazoncek and proposed for WLED mainline)
+* The WLED tree patch shrank accordingly: instead of the PowerManager-specific menu code, only the small usermod-agnostic injection hook is applied (4 core files, insertions only; unnecessary once WLED merges the mechanism upstream)
+* Updated `ui-patch/` tooling and documentation for the new hook
+
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._
