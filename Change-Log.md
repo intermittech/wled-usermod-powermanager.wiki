@@ -26,7 +26,7 @@
 * Renamed from Multi Relay to **Power Manager** and split off as a standalone external usermod; configuration from a previous multi_relay installation migrates automatically (original multi_relay by @blazoncek remains part of WLED)
 
 2026-07 - v1.1.0
-* The segment-card "Power relays" menu now ships inside the usermod: it is served by the device at `/um.js` and injected into the main web UI at runtime (`addUIInjectCode()`, UI-injection mechanism designed by @blazoncek and proposed for WLED mainline)
+* The segment-card "Power relays" menu now ships inside the usermod: it is served by the device at `/um.js` and injected into the main web UI at runtime (`addUIInjectCode()`, UI-injection mechanism designed by @blazoncek and proposed for WLED mainline in [wled/WLED#5741](https://github.com/wled/WLED/pull/5741))
 * The WLED tree patch shrank accordingly: instead of the PowerManager-specific menu code, only the small usermod-agnostic injection hook is applied (4 core files, insertions only; unnecessary once WLED merges the mechanism upstream)
 * Updated `ui-patch/` tooling and documentation for the new hook
 
