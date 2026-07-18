@@ -30,5 +30,9 @@
 * The WLED tree patch shrank accordingly: instead of the PowerManager-specific menu code, only the small usermod-agnostic injection hook is applied (4 core files, insertions only; unnecessary once WLED merges the mechanism upstream)
 * Updated `ui-patch/` tooling and documentation for the new hook
 
+2026-07 - v1.1.1
+* Hardened the injection hook after review feedback on [wled/WLED#5741](https://github.com/wled/WLED/pull/5741): injected usermod JS now runs inside a try/catch shield (`umInjectSafe()` - a throwing usermod script can no longer abort the UI's state rendering or trigger its retry loop), and the first render after script load reuses the already-fetched state instead of refetching `/json/si`
+* Usermod code unchanged - only the `ui-patch/` tooling and documentation
+
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._
