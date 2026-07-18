@@ -34,5 +34,8 @@
 * Hardened the injection hook after review feedback on [wled/WLED#5741](https://github.com/wled/WLED/pull/5741): injected usermod JS now runs inside a try/catch shield (`umInjectSafe()` - a throwing usermod script can no longer abort the UI's state rendering or trigger its retry loop), and the first render after script load reuses the already-fetched state instead of refetching `/json/si`
 * Usermod code unchanged - only the `ui-patch/` tooling and documentation
 
+2026-07 - v1.1.2
+* Fixed: with "Take over all relays" enabled, a relay unlinked from a segment via the segment-card menu (or the JSON API) stayed frozen in its last state - it is now switched off immediately on unlink, matching the segment-deleted behavior. Without take-over the behavior is unchanged (relays without a role are not touched). Verified on hardware.
+
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._
