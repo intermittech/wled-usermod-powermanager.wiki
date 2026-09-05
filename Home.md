@@ -8,6 +8,7 @@ for what it is and how to install it, including the optional segment-card web UI
 ## Pages
 
 - [[Segment Coupling and Power Sequencing]] - linking relays to segments, the Master AC relay,
+- [[Power Sensing]] - fuse and main power rail sensing on spare AW9523 inputs, status dots
   main-power sync, timing and anti-flash features, recommended setup, caveats, and advanced
   per-preset links
 - [[Configuration Reference]] - every settings-page option, relay names, all compile-time

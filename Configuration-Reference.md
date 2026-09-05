@@ -85,12 +85,16 @@ Usermod can be configured via the Usermods settings page.
 * `black-pre-ms` / `black-post-ms` - anti-flash: black frames sent to a coupled segment before/after its power port switches on (both 0 = disabled); see *Segment coupling*
 * `stabilize-s` - PSU stabilization time in seconds: the other relays wait this long after the Master AC relay powers on (default 1, max 60); each relay's own `delay-on-s` is added on top, allowing a staggered power-on; see *Segment coupling*
 * `min-off-ms` - minimum time a port stays off before it may be re-energised (LED capacitor discharge, prevents white flash on rapid toggling; max 10000); see *Segment coupling*
+* `main-sense-pin` - AW9523 input port (virtual pin 100-115) sensing the main supply rail, -1 = off (`-D POWERMANAGER_MAIN_SENSE_PIN=115`); see *Power sensing*
+* `main-sense-mode` - shown as *Main power sense input is*: 0 = high when power is present, 1 = low when power is present (`-D POWERMANAGER_MAIN_SENSE_INVERT=true` selects 1)
+* `fuse-sense-mode` - shown as *Fuse sense inputs are*: 0 = high when the fuse is OK (voltage after the fuse), 1 = high when the fuse is blown (indicator circuit) (`-D POWERMANAGER_FUSE_SENSE_INVERT=true` selects 1)
 * `pin` - ESP GPIO pin the relay is connected to, or expander virtual pin 100+ (can be configured at compile time `-D POWERMANAGER_PINS=xx,xx,...`)
 * `delay-on-s` / `delay-off-s` - delay in seconds before the relay switches on / off (individually per relay; a legacy `delay-s` value migrates to both)
 * `active-high` - shown as *Active Low* on the settings page: when ticked, relay On drives the output low (for active-low relay boards); unticked (default) On drives it high. The config key stores the invert flag and keeps its historical name for compatibility.
 * `external` - shown as *External control*: if enabled, WLED does not control the relay, it can only be triggered by an external command (MQTT, HTTP, JSON or button); not available for segment-coupled relays (the checkbox is disabled once a segment is set)
 * `button` - button (from LED Settings) that controls this relay
 * `segment` - couple this relay to a segment (-1 = off, 0-31 = follow that segment); see *Segment coupling*
+* `fuse-pin` - AW9523 input port (virtual pin 100-115) sensing the voltage after this output's fuse, -1 = off (`-D POWERMANAGER_FUSE_PINS=-1,109,110,...` in relay order); not available for the Master AC relay; see *Power sensing*
 * `master` - relay 0 only: use it as the dedicated Master AC relay (on while any segment is on); see *Segment coupling*
 * `main-sync` - relay 0 only: main power mirrors the Master AC relay (off when it cuts, back on with a segment); see *Segment coupling*
 * `name` - user-friendly relay name (max 32 chars), shown in the segment "Power relays" menu, Info page and Home Assistant; see *Relay names*

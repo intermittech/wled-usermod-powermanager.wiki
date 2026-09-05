@@ -37,5 +37,11 @@
 2026-07 - v1.1.2
 * Fixed: with "Take over all relays" enabled, a relay unlinked from a segment via the segment-card menu (or the JSON API) stayed frozen in its last state - it is now switched off immediately on unlink, matching the segment-deleted behavior. Without take-over the behavior is unchanged (relays without a role are not touched). Verified on hardware.
 
+2026-09 - v1.2.0
+* Added power sensing: per-relay fuse sense and main supply rail sense on spare AW9523 input ports (`fuse-pin`, `main-sense-pin`, polarity per group), shown as green/red/grey status dots on the Info page and in the segment "Power relays" menu; see *Power sensing*
+* Fixed: a segment switched on (or a boot with the supply already present) could show a brief flash before the anti-flash blackout started - the blackout now begins with the very first frame
+* Fixed: an unusable I2C bus no longer rewrites the configuration; the expander type and relay ports survive and the expander simply stays inert until I2C is back
+* Settings page: new *Power sensing* section with plain-language polarity dropdowns; the Master AC relay shows no fuse sense pin; main-power-sync explainer reworded
+
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._
