@@ -2,6 +2,8 @@
 
 Boards with spare AW9523 input ports and the matching sense circuits can report the state of each output's fuse and the presence of the main supply rail. Nothing is sensed unless a port is configured, so the feature stays dormant on boards without this hardware (sensing is only available on the AW9523 expander).
 
+**Note:** the AW9523 is a 3.3 V device - its ports are *not* 5 V tolerant (absolute maximum VCC + 0.3 V). Sense signals derived from higher-voltage rails (5 V, 12 V, 24 V ...) must be brought down to 3.3 V logic levels with a resistor divider or level shifter before they reach an expander port; roughly, 2.3 V and above reads high, 1.0 V and below reads low.
+
 * **Fuse sense** - one AW9523 input per relay (`fuse-pin` in the relay block, virtual pins 100-115, -1 = off) reading the voltage after that output's fuse. With the fuses upstream of the output switches, a blown fuse is detected whenever the main rail is up - whether or not the output is switched on. An input of the blown-fuse-indicator type reads high when the fuse is *open*: select the matching polarity on the settings page ("Fuse sense inputs are ...").
 * **Main power sense** - one AW9523 input (`main-sense-pin`) reading the main supply rail behind the Master AC relay ("Main power sense input is high/low when power is present").
 
