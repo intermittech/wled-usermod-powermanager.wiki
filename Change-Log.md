@@ -43,5 +43,9 @@
 * Fixed: an unusable I2C bus no longer rewrites the configuration; the expander type and relay ports survive and the expander simply stays inert until I2C is back
 * Settings page: new *Power sensing* section with plain-language polarity dropdowns; the Master AC relay shows no fuse sense pin; main-power-sync explainer reworded
 
+2026-09 - v1.2.1
+* Reference build target is now the stable WLED 0.16 branch instead of the 17.0-dev nightlies (the usermod itself is unchanged and compiles on both)
+* Releases now attach a ready-to-flash Dig-Next-2 ZIP: factory + OTA images, a batch file with a bundled flasher (espflash, MIT/Apache-2.0) and an esptool variant, plus a NOTICE listing the bundled components and licenses
+
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._
