@@ -47,5 +47,10 @@
 * Reference build target is now the stable WLED 0.16 branch instead of the 17.0-dev nightlies (the usermod itself is unchanged and compiles on both)
 * Releases now attach a ready-to-flash Dig-Next-2 ZIP: factory + OTA images, a batch file with a bundled flasher (espflash, MIT/Apache-2.0) and an esptool variant, plus a NOTICE listing the bundled components and licenses
 
+2026-09 - v1.3.0
+* Added staggered bring-up (`stagger` / `stagger-ms`, default on, 25 ms): outputs switch on one at a time, at least the configured spacing apart, so the power supply sees one inrush at a time instead of all sections at once; integrated with the existing power-on sequence (delays, minimum off-time, PSU stabilization, anti-flash blackout)
+* Power-on with the anti-flash blackout disabled now goes through the same sequence as with it enabled (no black frames, but the segment's fade is restarted the moment its output is powered, so the full fade is visible)
+* Fuse sensing: an inrush settle window (one second after any output switches on) during which indicator-type fuse inputs hold their last state and no fuse fault is reported - the inrush of the last output of a staggered bring-up can briefly light its blown-fuse indicator
+
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._

@@ -27,6 +27,8 @@ build_flags = ${env:esp32dev.build_flags}
   -D POWERMANAGER_BLACK_PRE_MS=200         ;; anti-flash black frames before power-on (ms)
   -D POWERMANAGER_BLACK_POST_MS=200        ;; ... and kept up after power-on (ms)
   -D POWERMANAGER_MIN_OFF_MS=2000          ;; minimum port off-time (LED capacitor discharge)
+  -D POWERMANAGER_STAGGER=true             ;; staggered bring-up of the outputs
+  -D POWERMANAGER_STAGGER_MS=25            ;; spacing between two outputs switching on
   -D WLED_AUTOSEGMENTS                     ;; one segment per LED output (recommended pairing)
 ```
 
@@ -58,6 +60,8 @@ Alternatively, the same settings can be set as `#define`s in a `my_config.h` fil
 
 // minimum port off-time in ms before re-energising (LED capacitor discharge)
 #define POWERMANAGER_MIN_OFF_MS 2000
+#define POWERMANAGER_STAGGER true
+#define POWERMANAGER_STAGGER_MS 25
 
 // per-relay lists (one entry per relay, up to POWERMANAGER_MAX_RELAYS)
 #define POWERMANAGER_PINS 12,18
@@ -85,6 +89,7 @@ Usermod can be configured via the Usermods settings page.
 * `black-pre-ms` / `black-post-ms` - anti-flash: black frames sent to a coupled segment before/after its power port switches on (both 0 = disabled); see *Segment coupling*
 * `stabilize-s` - PSU stabilization time in seconds: the other relays wait this long after the Master AC relay powers on (default 1, max 60); each relay's own `delay-on-s` is added on top, allowing a staggered power-on; see *Segment coupling*
 * `min-off-ms` - minimum time a port stays off before it may be re-energised (LED capacitor discharge, prevents white flash on rapid toggling; max 10000); see *Segment coupling*
+* `stagger` / `stagger-ms` - staggered bring-up: outputs switch on at least `stagger-ms` apart (default on, 25 ms, max 2000); see *Segment coupling*
 * `main-sense-pin` - AW9523 input port (virtual pin 100-115) sensing the main supply rail, -1 = off (`-D POWERMANAGER_MAIN_SENSE_PIN=115`); see *Power sensing*
 * `main-sense-mode` - shown as *Main power sense input is*: 0 = high when power is present, 1 = low when power is present (`-D POWERMANAGER_MAIN_SENSE_INVERT=true` selects 1)
 * `fuse-sense-mode` - shown as *Fuse sense inputs are*: 0 = high when the fuse is OK (voltage after the fuse), 1 = high when the fuse is blown (indicator circuit) (`-D POWERMANAGER_FUSE_SENSE_INVERT=true` selects 1)
