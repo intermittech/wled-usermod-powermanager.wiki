@@ -52,5 +52,9 @@
 * Power-on with the anti-flash blackout disabled now goes through the same sequence as with it enabled (no black frames, but the segment's fade is restarted the moment its output is powered, so the full fade is visible)
 * Fuse sensing: an inrush settle window (one second after any output switches on) during which indicator-type fuse inputs hold their last state and no fuse fault is reported - the inrush of the last output of a staggered bring-up can briefly light its blown-fuse indicator
 
+2026-12 - v1.3.1
+* Fixed: the build failed on current WLED main (17.0-dev) with `'briOld' was not declared in this scope`: the Pixel Bus LED driver ([wled/WLED#5704](https://github.com/wled/WLED/pull/5704)) renamed WLED's global brightness transition variables
+* Fixed: on WLED main since the segment transition rework ([wled/WLED#5729](https://github.com/wled/WLED/pull/5729)) the fade-up after a coupled output powered on was lost without any error: the LEDs snapped on at full brightness, or showed only the tail of the fade that had started at the click. The restart now uses main's own segment power-on transition. Behavior on WLED 0.16 is unchanged
+
 ---
 _This page is generated from the usermod's in-tree readme (`usermods/PowerManager/readme.md`) by `sync_wiki.py` - edit there, not here._
